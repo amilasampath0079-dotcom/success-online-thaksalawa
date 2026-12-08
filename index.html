@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 ශ්‍රේණිය ගණිතය - INS SCHOOL MATALE</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:"Noto Sans Sinhala","Iskoola Pota",sans-serif;background:#0b132b;color:#fff;margin:0;padding:14px;line-height:1.6}
+.container{max-width:760px;margin:auto;background:#1c2541;padding:18px;border-radius:14px}
+header{text-align:center;background:linear-gradient(135deg,#1d3557,#3a0ca3);padding:18px;border:2px solid #f0c808;border-radius:12px;margin-bottom:16px}
+header h1{color:#f0c808;margin:8px 0;font-size:24px}
+header h3{font-size:17px;margin:5px 0}
+.banner,.question{background:#273459;border-left:5px solid #f0c808;border-radius:9px;padding:13px;margin:14px 0}
+input[type=text]{width:100%;padding:13px;border-radius:8px;border:2px solid #4361ee;font-size:17px;margin:7px 0 16px}
+.question h3{font-size:16px;margin:0 0 12px}
+.option{display:block;background:#1c2541;border:1px solid #52618d;border-radius:8px;padding:10px;margin:8px 0}
+.option input{margin-right:8px;transform:scale(1.15)}
+button,.wa{display:block;width:100%;border:0;border-radius:9px;padding:14px;margin-top:14px;font-size:17px;font-weight:bold;text-align:center;text-decoration:none}
+button{background:#f0c808;color:#0b132b}
+.wa{background:#25d366;color:white}
+#result{display:none;background:#132a13;border:2px solid #4caf50;padding:18px;border-radius:12px;margin-top:18px;text-align:center}
+.small{font-size:13px;color:#cbd5e1}
+footer{text-align:center;color:#adb5bd;font-size:13px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div>INS SCHOOL MATALE</div>
+<h1>6 ශ්‍රේණිය – ගණිතය</h1>
+<h3>පළමු පාඩම: සංඛ්‍යා</h3>
+<div>ඉලක්කම් 5 සංඛ්‍යා, ස්ථානීය අගය සහ සංඛ්‍යා ගොඩනැගීම</div>
+<strong>අමිල සම්පත්</strong>
+</header>
+<div class="banner" id="status">මෙම ප්‍රශ්න පත්‍රය එක් වරක් පමණක් ඉදිරිපත් කළ හැකියි. ප්‍රශ්න 20යි. මුළු ලකුණු 40යි.</div>
+<label for="student"><strong>ශිෂ්‍යයාගේ සම්පූර්ණ නම:</strong></label>
+<input id="student" type="text" placeholder="ඔබගේ නම ඇතුළත් කරන්න" autocomplete="name">
+<form id="quiz"></form>
+<button id="submit" type="button" onclick="submitQuiz()">පිළිතුරු භාර දී ප්‍රතිඵලය බලන්න</button>
+<div id="result"></div>
+<footer>අමිල සම්පත් | INS SCHOOL MATALE | WhatsApp: 071 838 1690</footer>
+</div>
+<script>
+const KEY="ins_g6_maths_numbers_submitted_v1";
+const questions=[
+["1. ඇබකසයේ දස දහස් ස්ථානයේ 3ක්, දහස් ස්ථානයේ 0ක්, සිය ස්ථානයේ 4ක්, දහය ස්ථානයේ 2ක් සහ එක ස්ථානයේ 5ක් නිරූපණය වේ. සංඛ්‍යාව කුමක්ද?",["34 250","30 425","30 452","34 025"],1],
+["2. 'හතළිස් පන්දහස් හයසිය අට' සංඛ්‍යාංකයෙන් ලියූ විට නිවැරදි පිළිතුර කුමක්ද?",["45 680","45 068","45 608","40 568"],2],
+["3. 78 492 යන සංඛ්‍යාවේ '8' ඉලක්කම පිහිටි ස්ථානය කුමක්ද?",["දස දහස් ස්ථානය","දහස් ස්ථානය","සිය ස්ථානය","දහය ස්ථානය"],1],
+["4. 63 519 යන සංඛ්‍යාවේ '6' ඉලක්කමෙන් නිරූපණය වන ස්ථානීය අගය කොපමණද?",["600","6 000","60 000","60"],2],
+["5. 52 748 යන සංඛ්‍යාව විහිදුවා ලියූ විට නිවැරදි ප්‍රකාශය කුමක්ද?",["50 000 + 2 000 + 700 + 40 + 8","5 000 + 200 + 70 + 48","50 000 + 200 + 70 + 4 + 8","50 000 + 2 000 + 70 + 40 + 8"],0],
+["6. 80 000 + 4 000 + 90 + 3 යන ප්‍රකාශනයට අදාළ සංඛ්‍යාව කුමක්ද?",["84 930","84 093","80 493","84 903"],1],
+["7. 4, 9, 1, 7, 0 යන ඉලක්කම් සියල්ලම එක් වරක් පමණක් භාවිත කර සෑදිය හැකි විශාලතම සංඛ්‍යාව කුමක්ද?",["97 401","97 410","94 710","97 140"],1],
+["8. 5, 0, 8, 2, 6 යන ඉලක්කම් සියල්ලම එක් වරක් බැගින් යොදා සෑදිය හැකි කුඩාම ඉලක්කම් 5 සංඛ්‍යාව කුමක්ද?",["02 568","25 068","20 568","20 586"],2],
+["9. 3, 7, 1, 9, 4 යන ඉලක්කම් භාවිත කර සෑදිය හැකි විශාලතම ඔත්තේ සංඛ්‍යාව කුමක්ද?",["97 431","97 413","97 341","97 143"],0],
+["10. 6, 2, 9, 5, 8 යන ඉලක්කම් සියල්ලම යොදා සෑදිය හැකි කුඩාම ඉරට්ටේ සංඛ්‍යාව කුමක්ද?",["25 689","25 698","25 896","25 968"],1],
+["11. ඉලක්කම් 5 කින් යුත් කුඩාම සංඛ්‍යාව කුමක්ද?",["11 111","10 001","10 000","99 999"],2],
+["12. ඉලක්කම් 5 කින් යුත් විශාලතම සංඛ්‍යාවට 1ක් එකතු කළ විට ලැබෙන පිළිතුර කුමක්ද?",["10 000","99 998","100 000","90 000"],2],
+["13. 46 285 යන සංඛ්‍යාවේ දහස් ස්ථානයේ ඇති ඉලක්කමේ අගයත්, සිය ස්ථානයේ ඇති ඉලක්කමේ අගයත් අතර වෙනස කීයද?",["4","5 800","6 200","5 200"],1],
+["14. පහත සංඛ්‍යා අතුරින් විශාලතම සංඛ්‍යාව තෝරන්න.",["67 890","67 980","67 809","67 098"],1],
+["15. පහත අසමානතා අතුරින් නිවැරදි ප්‍රකාශය කුමක්ද?",["54 321 < 54 231","81 095 > 81 905","39 405 < 39 450","70 500 > 75 000"],2],
+["16. 28 450, 28 540, 28 045, 28 405 යන සංඛ්‍යා ආරෝහණ පිළිවෙළට සැකසූ විට නිවැරදි පිළිතුර කුමක්ද?",["28 045, 28 405, 28 450, 28 540","28 540, 28 450, 28 405, 28 045","28 045, 28 450, 28 405, 28 540","28 405, 28 045, 28 450, 28 540"],0],
+["17. 50 000 ට වඩා 1ක් අඩු සංඛ්‍යාව කුමක්ද?",["49 990","49 099","49 999","40 999"],2],
+["18. 34 672 යන සංඛ්‍යාව ආසන්න දහයට වැටයූ විට ලැබෙන අගය කුමක්ද?",["34 680","34 670","34 700","35 000"],1],
+["19. 62 485 යන සංඛ්‍යාව ආසන්න සියයට වැටයූ විට ලැබෙන පිළිතුර කුමක්ද?",["62 400","62 500","62 000","63 000"],1],
+["20. දස දහස් 7ක්, සිය 5ක් සහ එක 9කින් සෑදෙන ඉලක්කම් 5 සංඛ්‍යාව කුමක්ද?",["75 009","70 590","70 509","75 900"],2]
+];
+const letters=["අ","ආ","ඇ","ඈ"];
+function draw(){
+ const form=document.getElementById("quiz");
+ form.innerHTML=questions.map((q,i)=>`<section class="question"><h3>${q[0]}</h3>${q[1].map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"> ${letters[j]}) ${o}</label>`).join("")}</section>`).join("");
+}
+function lockIfUsed(){
+ if(localStorage.getItem(KEY)==="1"){
+  document.getElementById("status").textContent="මෙම දුරකථනයේ බ්‍රවුසරයෙන් ප්‍රශ්න පත්‍රය දැනටමත් ඉදිරිපත් කර ඇත.";
+  document.getElementById("quiz").style.display="none";
+  document.getElementById("student").style.display="none";
+  document.getElementById("submit").style.display="none";
+ }
+}
+function submitQuiz(){
+ if(localStorage.getItem(KEY)==="1"){alert("මෙම බ්‍රවුසරයෙන් එක් වරක් දැනටමත් ඉදිරිපත් කර ඇත.");return;}
+ const name=document.getElementById("student").value.trim();
+ if(!name){alert("කරුණාකර ඔබගේ නම ඇතුළත් කරන්න.");document.getElementById("student").focus();return;}
+ let score=0, unanswered=[];
+ questions.forEach((q,i)=>{const a=document.querySelector(`input[name="q${i}"]:checked`);if(!a)unanswered.push(i+1);else if(Number(a.value)===q[2])score++;});
+ if(unanswered.length){alert("සියලු ප්‍රශ්නවලට පිළිතුරු සපයන්න. පිළිතුරු නොදුන් ප්‍රශ්න: "+unanswered.join(", "));return;}
+ const marks=score*2, percent=Math.round(marks/40*100);
+ let grade=percent>=75?"A":percent>=60?"B":percent>=40?"C":"S (තවදුරටත් පුහුණු වන්න)";
+ const msg=`ආයුබෝවන් අමිල සම්පත් ගුරුතුමා.%0A6 ශ්‍රේණිය ගණිතය - පළමු පාඩම: සංඛ්‍යා%0Aශිෂ්‍යයාගේ නම: ${encodeURIComponent(name)}%0Aනිවැරදි පිළිතුරු: ${score}/20%0Aලකුණු: ${marks}/40 (${percent}%)%0Aසාමාර්ථය: ${encodeURIComponent(grade)}`;
+ const result=document.getElementById("result");
+ result.innerHTML=`<h2>ඔබගේ ප්‍රතිඵලය</h2><p>ශිෂ්‍යයාගේ නම: <strong>${escapeHtml(name)}</strong></p><p>නිවැරදි පිළිතුරු: <strong>${score}/20</strong></p><p>මුළු ලකුණු: <strong>${marks}/40 (${percent}%)</strong></p><h2>සාමාර්ථය: ${grade}</h2><a class="wa" href="https://wa.me/94718381690?text=${msg}" target="_blank" rel="noopener">ප්‍රතිඵලය WhatsApp හරහා ගුරුතුමාට යවන්න</a><p class="small">WhatsApp විවෘත වූ පසු Send බොත්තමත් ඔබන්න.</p>`;
+ result.style.display="block";
+ localStorage.setItem(KEY,"1");
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("student").style.display="none";
+ document.getElementById("submit").style.display="none";
+ document.getElementById("status").textContent="ඔබගේ පිළිතුරු භාරගෙන ඇත. මෙම බ්‍රවුසරයෙන් නැවත උත්සාහ කළ නොහැක.";
+ result.scrollIntoView({behavior:"smooth"});
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+draw();lockIfUsed();
+</script>
+</body>
+</html>
